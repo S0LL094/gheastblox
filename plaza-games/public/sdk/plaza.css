@@ -1,0 +1,46 @@
+/* Shared look for the built-in games. Matches the hub: charcoal panels, green accent. */
+:root { color-scheme: dark; --bg: #0c0d10; --panel: #181a1f; --panel2: #20232a; --line: #2a2e36; --text: #f3f5f8; --muted: #9aa1ad; --green: #00b06f; --green-hi: #19d68a; --ink: #04150d; --red: #ff5d7a; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.45 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; -webkit-user-select: none; user-select: none; }
+#game, .pz-shell { height: 100%; }
+.pz-shell { display: flex; flex-direction: column; position: relative; }
+.pz-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #121317; overflow-x: auto; flex: none; min-height: 46px; }
+.pz-bar:empty { display: none; }
+.pz-code { font-weight: 800; letter-spacing: .12em; color: var(--green-hi); margin-right: 4px; }
+.pz-chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.pz-chip i, .pz-players i, .pz-scores i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.pz-leave { margin-left: auto; }
+.pz-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 12px; overflow: auto; }
+/* margin:auto centres when there is room and avoids clipping the top when content is taller than the screen */
+.pz-stage > :first-child { margin-top: auto; }
+.pz-stage > :last-child { margin-bottom: auto; }
+.pz-stage canvas { max-width: 100%; max-height: 100%; touch-action: none; border-radius: 12px; background: #101216; border: 1px solid var(--line); }
+.pz-overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8, 9, 11, .88); backdrop-filter: blur(6px); padding: 16px; z-index: 10; overflow: auto; }
+.pz-overlay.show { display: flex; }
+.pz-card { width: 100%; max-width: 380px; margin: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; }
+.pz-card h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.pz-sub, .pz-hint { margin: 0; color: var(--muted); font-size: 13.5px; }
+.pz-error { margin: 0; color: #ffb3c0; background: rgba(255, 93, 122, .12); border: 1px solid rgba(255, 93, 122, .4); padding: 8px 12px; border-radius: 10px; font-size: 14px; }
+.pz-result { margin: 0; color: #7bf5c0; background: rgba(0, 176, 111, .12); border: 1px solid rgba(0, 176, 111, .35); padding: 10px 12px; border-radius: 10px; font-weight: 700; white-space: pre-line; }
+.pz-bigcode { font-size: 44px; font-weight: 800; letter-spacing: .18em; color: var(--green-hi); line-height: 1; padding-left: .18em; }
+.pz-row { display: flex; gap: 8px; }
+.pz-input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; color: var(--text); font: inherit; font-weight: 700; letter-spacing: .15em; text-align: center; outline: none; -webkit-user-select: text; user-select: text; }
+.pz-input:focus { border-color: var(--green); }
+.pz-btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); font: inherit; font-weight: 700; padding: 11px 18px; border-radius: 12px; cursor: pointer; transition: background .15s, transform .1s; }
+.pz-btn:hover:not(:disabled) { background: #292d35; }
+.pz-btn:active:not(:disabled) { transform: translateY(1px); }
+.pz-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pz-btn.primary { background: var(--green); border-color: var(--green); color: var(--ink); }
+.pz-btn.primary:hover:not(:disabled) { background: var(--green-hi); }
+.pz-btn.small { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
+.pz-btn.ghost { background: none; }
+.pz-players, .pz-scores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.pz-players li, .pz-scores li { display: flex; align-items: center; gap: 10px; background: var(--panel2); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+.pz-scores li span { flex: 1; }
+.pz-scores { min-width: 180px; }
+.pz-status { font-size: 17px; font-weight: 700; text-align: center; min-height: 26px; }
+.pz-muted { color: var(--muted); font-weight: 500; }
+.pz-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.pz-center { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+@media (max-width: 480px) { .pz-card { padding: 20px 16px; } .pz-bigcode { font-size: 36px; } }

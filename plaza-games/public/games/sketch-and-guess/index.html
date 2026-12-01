@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sketch & Guess</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .sg-main { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .sg-main canvas { background: #fff !important; cursor: crosshair; flex: 1 1 340px; min-width: 0; max-width: 640px; width: auto; height: auto; }
+    .sg-side { width: 230px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+    .sg-tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .sg-col { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff3; cursor: pointer; padding: 0; } .sg-col.sel { border-color: #fff; transform: scale(1.15); }
+    .sg-feed { height: 150px; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; font-size: 13px; text-align: left; -webkit-user-select: text; user-select: text; }
+    .sg-feed .ok { color: #7bf5c0; font-weight: 700; } .sg-feed b { font-weight: 700; }
+    .sg-word { font-size: 26px; font-weight: 800; letter-spacing: .3em; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

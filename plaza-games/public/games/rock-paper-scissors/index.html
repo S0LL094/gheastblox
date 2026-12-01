@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rock Paper Scissors Arena</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .rps-hands { display: flex; gap: 14px; }
+    .rps-btn { width: min(26vw, 110px); aspect-ratio: 1; border-radius: 22px; font-size: min(12vw, 52px); background: var(--panel2); border: 2px solid var(--line); cursor: pointer; transition: transform .12s, border-color .12s; }
+    .rps-btn:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--green); }
+    .rps-btn.sel { border-color: var(--green-hi); background: rgba(0,176,111,.2); }
+    .rps-btn:disabled { cursor: default; opacity: .6; }
+    .rps-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+    .rps-reveal { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 420px; min-height: 70px; }
+    .rps-r { background: var(--panel2); border-radius: 14px; padding: 8px 12px; text-align: center; font-size: 12px; } .rps-r b { display: block; font-size: 30px; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

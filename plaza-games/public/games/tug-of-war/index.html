@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tug of War</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .tw-rope { position: relative; width: min(92vw, 640px); height: 70px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .tw-l, .tw-r { position: absolute; top: 0; bottom: 0; width: 6px; } .tw-l { left: 12%; background: #ff5d7a; } .tw-r { right: 12%; background: #4da3ff; }
+    .tw-knot { position: absolute; top: 12px; width: 46px; height: 46px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.2); left: 50%; transform: translateX(-50%); transition: left .12s linear; }
+    .tw-line { position: absolute; top: 33px; left: 0; right: 0; height: 4px; background: #6b5a3a; }
+    .tw-btn { width: min(70vw, 280px); height: 120px; border-radius: 28px; border: 0; font-size: 28px; font-weight: 800; color: #fff; cursor: pointer; touch-action: manipulation; }
+    .tw-btn:active { transform: scale(.97); }
+    .tw-teams { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

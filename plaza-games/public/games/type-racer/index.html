@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Type Racer</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .tr-text { font-size: min(5vw, 24px); line-height: 1.7; max-width: 760px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; font-family: ui-serif, Georgia, serif; }
+    .tr-ok { color: #7bf5c0; } .tr-bad { background: rgba(255,93,122,.35); color: #fff; } .tr-cur { border-bottom: 2px solid var(--green-hi); }
+    .tr-in { width: min(100%, 760px); font-size: 18px; letter-spacing: normal; text-align: left; }
+    .tr-lanes { width: min(100%, 760px); display: flex; flex-direction: column; gap: 6px; }
+    .tr-lane { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+    .tr-lane span { width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tr-track { flex: 1; height: 10px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
+    .tr-track i { display: block; height: 100%; width: 0; transition: width .25s; }
+    .tr-lane b { width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Memory Match</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .mm { display: grid; grid-template-columns: repeat(6, min(13vw, 70px)); gap: 8px; }
+    .mm-card { aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: linear-gradient(135deg, #2a2e36, #1b1e25); font-size: min(7vw, 34px); cursor: pointer; display: grid; place-items: center; color: transparent; transition: transform .15s, background .2s; }
+    .mm-card:hover:not(:disabled) { transform: translateY(-2px); }
+    .mm-card:disabled { cursor: default; }
+    .mm-card.up { background: #e9edf3; color: inherit; }
+    .mm-card.done { background: rgba(0,176,111,.25); color: inherit; border-color: var(--green); }
+    .mm-wrap { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

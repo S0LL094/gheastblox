@@ -1,0 +1,16 @@
+# Optional Render Blueprint. Lets you deploy with "New > Blueprint" instead of filling the form in by hand.
+services:
+  - type: web
+    name: plaza-games
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

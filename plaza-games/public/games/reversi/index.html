@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reversi</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .rv { display: grid; grid-template-columns: repeat(8, min(10.5vw, 52px)); gap: 2px; padding: 8px; background: #0e5a3a; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    .rv-cell { aspect-ratio: 1; background: #12804f; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; border-radius: 4px; }
+    .rv-cell:disabled { cursor: default; }
+    .rv-disc { width: 80%; height: 80%; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+    .rv-hint { width: 22%; height: 22%; border-radius: 50%; background: rgba(255,255,255,.35); }
+    .rv-last { outline: 2px solid #ffb84d; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

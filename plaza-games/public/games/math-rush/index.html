@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Math Rush</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .mr-q { font-size: min(12vw, 64px); font-weight: 800; letter-spacing: -.02em; min-height: 80px; display: grid; place-items: center; }
+    .mr-in { font-size: 28px; width: 200px; letter-spacing: normal; }
+    .mr-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+    .mr-bar { width: 100%; max-width: 360px; height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
+    .mr-bar i { display: block; height: 100%; background: var(--green-hi); transition: width .2s linear; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

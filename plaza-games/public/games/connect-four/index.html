@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect Four</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .c4 { display: flex; gap: 6px; padding: 10px; background: #1d4ed8; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+    .c4-col { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 0; background: none; border: 0; border-radius: 10px; }
+    .c4-col:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+    .c4-col:disabled { cursor: default; }
+    .c4-cell { width: min(11vw, 54px); height: min(11vw, 54px); border-radius: 50%; background: #0c0d10; transition: background .15s; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

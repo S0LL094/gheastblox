@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reflex Showdown</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sdk/plaza.css">
+  <style>
+    .rx-pad { width: min(90vw, 420px); aspect-ratio: 16/10; border-radius: 22px; border: 0; font-size: 28px; font-weight: 800; color: #fff; cursor: pointer; background: #2a2e36; transition: background .1s; }
+    .rx-pad.wait { background: #c0392b; } .rx-pad.go { background: #19d68a; color: #04150d; } .rx-pad.idle { background: #2a2e36; cursor: default; }
+    .rx-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+    .rx-times { font-size: 14px; color: var(--muted); text-align: center; white-space: pre-line; min-height: 40px; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/sdk/plaza.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
